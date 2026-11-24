@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La Boussole — Choisir d'aimer en vérité / The Compass</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #EFF3F1;
+    --ink: #141A18;
+    --ink2: #2B3531;
+    --mute: #475550;
+    --hair: #D5DFDB;
+    --teal: #1F6E5C;
+    --teal-dark: #124C3F;
+    --terra: #9A4A2E;
+  }
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--paper);
+    color: var(--ink);
+  }
+  .font-serif-display {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+  .font-mono-code {
+    font-family: 'JetBrains Mono', monospace;
+  }
+  input[type="range"] {
+    accent-color: #1F6E5C;
+  }
+  .toast {
+    transition: opacity 0.25s ease, transform 0.25s ease;
+  }
+</style>
+</head>
+<body class="min-h-screen antialiased selection:bg-emerald-200 selection:text-emerald-950">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-30 border-b border-[#D5DFDB] bg-[#EFF3F1]/95 backdrop-blur">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#141D1A] text-[#EFF3F1] font-serif-display text-sm" aria-hidden="true">✦</span>
+        <div>
+          <h1 id="brand-title" class="font-serif-display text-lg leading-tight text-[#141A18]">La Boussole</h1>
+          <p id="brand-sub" class="text-xs text-[#475550]">Décider avec clarté, vérité et bienveillance</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <nav class="flex items-center gap-1 rounded-full bg-white/85 p-1 border border-[#D5DFDB]" aria-label="Navigation">
+          <button id="tab-btn-boussole" type="button" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-[#141D1A] text-white"></button>
+          <button id="tab-btn-miroir" type="button" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition text-[#2B3531] hover:bg-[#EFF3F1]"></button>
+          <button id="tab-btn-guide" type="button" class="px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition text-[#2B3531] hover:bg-[#EFF3F1]"></button>
+        </nav>
+
+        <div class="flex items-center rounded-full bg-white/85 p-1 border border-[#D5DFDB]" role="group" aria-label="Langue / Language">
+          <button id="lang-fr" type="button" class="px-2.5 py-1 rounded-full text-xs font-semibold transition bg-[#1F6E5C] text-white">FR</button>
+          <button id="lang-en" type="button" class="px-2.5 py-1 rounded-full text-xs font-semibold transition text-[#475550] hover:text-[#141A18]">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ==================== TAB 1: LIVE COMPASS ==================== -->
+    <section id="panel-boussole" class="space-y-6">
+      <div class="bg-white rounded-2xl border border-[#D5DFDB] p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-4">
+          <div>
+            <p id="dir-kicker" class="text-xs font-medium text-[#124C3F] uppercase tracking-wider"></p>
+            <h2 id="dir-title" class="font-serif-display text-2xl sm:text-3xl text-[#141A18] mt-0.5"></h2>
+          </div>
+          <button id="btn-reset" type="button" class="self-start sm:self-auto text-xs font-medium text-[#475550] hover:text-[#141A18] underline underline-offset-4"></button>
+        </div>
+
+        <label id="sit-label" for="situation-input" class="block text-sm font-medium text-[#2B3531] mb-1.5"></label>
+        <textarea id="situation-input" rows="2" class="w-full rounded-xl border border-[#C8D4D0] bg-[#F8FAF9] px-3.5 py-2.5 text-sm text-[#141A18] placeholder-[#6B7A74] focus:outline-none focus:ring-2 focus:ring-[#1F6E5C]"></textarea>
+
+        <div class="mt-3 flex flex-wrap items-center gap-2">
+          <span id="presets-label" class="text-xs text-[#475550]"></span>
+          <div id="presets-container" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left: 4 Postures + Anti-drift -->
+        <div class="lg:col-span-7 space-y-4">
+          <div class="bg-white rounded-2xl border border-[#D5DFDB] p-5 shadow-sm space-y-5">
+            <div class="flex items-center justify-between">
+              <h3 id="postures-title" class="font-serif-display text-xl text-[#141A18]"></h3>
+              <span class="font-mono-code text-xs text-[#475550]">40 · 30 · 15 · 15</span>
+            </div>
+
+            <!-- 1. Humility -->
+            <div class="border-t border-[#E6ECEA] pt-4">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <label id="lbl-h" for="slider-h" class="text-sm font-semibold text-[#141A18]"></label>
+                <span id="val-h" class="font-mono-code text-xs font-medium text-[#124C3F]">75 %</span>
+              </div>
+              <p id="q-h" class="text-xs text-[#475550] mb-2"></p>
+              <input id="slider-h" type="range" min="0" max="100" value="75" class="w-full h-2 rounded-lg cursor-pointer">
+              <input id="note-h" type="text" class="mt-2 w-full rounded-lg border border-[#DCE4E1] bg-[#F9FBFA] px-3 py-1.5 text-xs text-[#141A18] focus:outline-none focus:ring-1 focus:ring-[#1F6E5C]">
+
+              <label class="mt-2.5 flex items-start gap-2.5 rounded-xl bg-[#FDF3EF] border border-[#F0D4C8] p-2.5 cursor-pointer">
+                <input id="check-repair" type="checkbox" class="mt-0.5 h-4 w-4 rounded border-[#9A4A2E] accent-[#9A4A2E]">
+                <span id="lbl-repair" class="text-xs text-[#6B2D16] leading-relaxed"></span>
+              </label>
+            </div>
+
+            <!-- 2. Forgiveness -->
+            <div class="border-t border-[#E6ECEA] pt-4">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <label id="lbl-p" for="slider-p" class="text-sm font-semibold text-[#141A18]"></label>
+                <span id="val-p" class="font-mono-code text-xs font-medium text-[#124C3F]">70 %</span>
+              </div>
+              <p id="q-p" class="text-xs text-[#475550] mb-2"></p>
+              <input id="slider-p" type="range" min="0" max="100" value="70" class="w-full h-2 rounded-lg cursor-pointer">
+              <input id="note-p" type="text" class="mt-2 w-full rounded-lg border border-[#DCE4E1] bg-[#F9FBFA] px-3 py-1.5 text-xs text-[#141A18] focus:outline-none focus:ring-1 focus:ring-[#1F6E5C]">
+            </div>
+
+            <!-- 3. Gratitude -->
+            <div class="border-t border-[#E6ECEA] pt-4">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <label id="lbl-r" for="slider-r" class="text-sm font-semibold text-[#141A18]"></label>
+                <span id="val-r" class="font-mono-code text-xs font-medium text-[#124C3F]">80 %</span>
+              </div>
+              <p id="q-r" class="text-xs text-[#475550] mb-2"></p>
+              <input id="slider-r" type="range" min="0" max="100" value="80" class="w-full h-2 rounded-lg cursor-pointer">
+              <input id="note-r" type="text" class="mt-2 w-full rounded-lg border border-[#DCE4E1] bg-[#F9FBFA] px-3 py-1.5 text-xs text-[#141A18] focus:outline-none focus:ring-1 focus:ring-[#1F6E5C]">
+            </div>
+
+            <!-- 4. Hope -->
+            <div class="border-t border-[#E6ECEA] pt-4">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <label id="lbl-e" for="slider-e" class="text-sm font-semibold text-[#141A18]"></label>
+                <span id="val-e" class="font-mono-code text-xs font-medium text-[#124C3F]">75 %</span>
+              </div>
+              <p id="q-e" class="text-xs text-[#475550] mb-2"></p>
+              <input id="slider-e" type="range" min="0" max="100" value="75" class="w-full h-2 rounded-lg cursor-pointer">
+              <input id="note-e" type="text" class="mt-2 w-full rounded-lg border border-[#DCE4E1] bg-[#F9FBFA] px-3 py-1.5 text-xs text-[#141A18] focus:outline-none focus:ring-1 focus:ring-[#1F6E5C]">
+            </div>
+          </div>
+
+          <!-- Anti-drift check -->
+          <div class="bg-white rounded-2xl border border-[#D5DFDB] p-5 shadow-sm">
+            <h3 id="drift-title" class="font-serif-display text-xl text-[#141A18] mb-1"></h3>
+            <p id="drift-sub" class="text-xs text-[#475550] mb-3.5"></p>
+            <div id="drift-checks" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            <div id="drift-alerts" class="mt-4 space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Right: SVG Compass + Concrete Step -->
+        <div class="lg:col-span-5 space-y-4">
+          <div class="bg-[#141D1A] text-[#F2F6F4] rounded-2xl p-5 shadow-sm">
+            <div class="flex items-center justify-between mb-2">
+              <h3 id="live-title" class="font-serif-display text-lg"></h3>
+              <span id="balance-badge" class="font-mono-code text-xs px-2.5 py-0.5 rounded-full bg-[#1F6E5C] text-white">74 %</span>
+            </div>
+
+            <div class="my-2 flex justify-center">
+              <svg viewBox="0 0 280 280" class="w-60 h-60 max-w-full" role="img" aria-label="Boussole des quatre repères">
+                <circle cx="140" cy="140" r="100" fill="none" stroke="#2D403A" stroke-width="1" stroke-dasharray="3 5"/>
+                <circle cx="140" cy="140" r="65" fill="none" stroke="#253530" stroke-width="1"/>
+                <line x1="140" y1="32" x2="140" y2="248" stroke="#253530" stroke-width="1"/>
+                <line x1="32" y1="140" x2="248" y2="140" stroke="#253530" stroke-width="1"/>
+
+                <polygon id="compass-poly" points="140,65 210,140 140,220 65,140" fill="#1F6E5C" fill-opacity="0.34" stroke="#59C3AA" stroke-width="2.2"/>
+
+                <circle id="dot-h" cx="140" cy="65" r="5" fill="#9EE2D1"/>
+                <circle id="dot-p" cx="210" cy="140" r="5" fill="#9EE2D1"/>
+                <circle id="dot-r" cx="140" cy="220" r="5" fill="#9EE2D1"/>
+                <circle id="dot-e" cx="65" cy="140" r="5" fill="#9EE2D1"/>
+
+                <circle cx="140" cy="140" r="20" fill="#0E1513" stroke="#59C3AA" stroke-width="1.2"/>
+                <text id="svg-center" x="140" y="144" text-anchor="middle" fill="#F2F6F4" font-family="Fraunces, Georgia, serif" font-size="11">Aimer</text>
+
+                <text id="svg-top" x="140" y="20" text-anchor="middle" fill="#C8D6D0" font-family="Inter, sans-serif" font-size="11" font-weight="600">Humilité</text>
+                <text id="svg-right" x="260" y="144" text-anchor="middle" fill="#C8D6D0" font-family="Inter, sans-serif" font-size="11" font-weight="600">Pardon</text>
+                <text id="svg-bottom" x="140" y="268" text-anchor="middle" fill="#C8D6D0" font-family="Inter, sans-serif" font-size="11" font-weight="600">Gratitude</text>
+                <text id="svg-left" x="20" y="144" text-anchor="middle" fill="#C8D6D0" font-family="Inter, sans-serif" font-size="11" font-weight="600">Esp.</text>
+              </svg>
+            </div>
+
+            <div id="live-diagnosis" class="text-xs leading-relaxed text-[#C8D6D0] border-t border-[#2A3B35] pt-3 space-y-1.5"></div>
+          </div>
+
+          <!-- Action bornée -->
+          <div class="bg-white rounded-2xl border border-[#D5DFDB] p-5 shadow-sm space-y-3">
+            <h3 id="act-title" class="font-serif-display text-xl text-[#141A18]"></h3>
+            <p id="act-sub" class="text-xs text-[#475550]"></p>
+            <textarea id="action-input" rows="3" class="w-full rounded-xl border border-[#C8D4D0] bg-[#F8FAF9] px-3 py-2 text-sm text-[#141A18] placeholder-[#6B7A74] focus:outline-none focus:ring-2 focus:ring-[#1F6E5C]"></textarea>
+            <button id="btn-copy" type="button" class="w-full rounded-xl bg-[#1F6E5C] hover:bg-[#124C3F] text-white text-sm font-medium py-2.5 px-4 transition shadow-sm"></button>
+            <p id="chain-hint" class="text-[11px] text-[#5B6B65] text-center"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: MIRROR OF CONTRARIES ==================== -->
+    <section id="panel-miroir" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-[#D5DFDB] p-5 sm:p-6 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 id="miroir-title" class="font-serif-display text-2xl text-[#141A18]"></h2>
+            <p id="miroir-sub" class="text-xs text-[#475550] mt-0.5"></p>
+          </div>
+          <input id="miroir-search" type="text" class="rounded-xl border border-[#C8D4D0] bg-[#F8FAF9] px-3 py-1.5 text-xs text-[#141A18] focus:outline-none focus:ring-2 focus:ring-[#1F6E5C] w-full sm:w-56">
+        </div>
+
+        <div id="miroir-filters" class="flex flex-wrap gap-1.5 mb-5"></div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div id="miroir-list" class="lg:col-span-5 space-y-2"></div>
+          <div id="miroir-detail" class="lg:col-span-7 bg-[#F6F9F8] rounded-2xl border border-[#D5DFDB] p-5 sm:p-6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: HOW IT WORKS (UNIVERSAL) ==================== -->
+    <section id="panel-guide" class="hidden space-y-5">
+      <div class="bg-white rounded-2xl border border-[#D5DFDB] p-5 sm:p-7 shadow-sm space-y-6">
+        <div>
+          <p id="guide-kicker" class="text-xs font-medium text-[#124C3F] uppercase tracking-wider"></p>
+          <h2 id="guide-title" class="font-serif-display text-2xl sm:text-3xl text-[#141A18] mt-1"></h2>
+          <p id="guide-intro" class="text-sm text-[#2B3531] leading-relaxed mt-3 max-w-3xl"></p>
+        </div>
+
+        <div id="guide-cards" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+        <div class="rounded-2xl bg-[#141D1A] text-[#F2F6F4] p-5 sm:p-6">
+          <p id="guide-chain-label" class="font-mono-code text-xs text-[#9EE2D1] uppercase"></p>
+          <p id="guide-chain-text" class="font-serif-display italic text-lg sm:text-xl mt-2 leading-relaxed"></p>
+        </div>
+
+        <blockquote class="border-l-2 border-[#1F6E5C] pl-4 py-1">
+          <p id="guide-quote" class="font-serif-display italic text-lg sm:text-xl text-[#141A18]"></p>
+          <footer id="guide-quote-sub" class="text-xs text-[#475550] mt-1.5"></footer>
+        </blockquote>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="toast" class="toast fixed bottom-5 right-5 z-50 opacity-0 pointer-events-none translate-y-2 rounded-xl bg-[#141D1A] text-white text-xs font-medium px-4 py-2.5 shadow-lg"></div>
+
+<script>
+(function () {
+  const I18N = {
+    fr: {
+      brandTitle: "La Boussole",
+      brandSub: "Décider avec clarté, vérité et bienveillance",
+      tabs: { boussole: "Boussole en direct", miroir: "Miroir des contraires", guide: "L'esprit en 2 min" },
+      dirKicker: "Direction simple",
+      dirTitle: "Choisir d'aimer en tout temps, sous contrainte de vérité et de réalité",
+      reset: "Réinitialiser",
+      sitLabel: "Quelle situation réelle ou décision veux-tu éclairer aujourd'hui ?",
+      sitPh: "Décris en une ou deux phrases ce qui te préoccupe ou te demande un choix...",
+      presetsLabel: "Essayer un exemple :",
+      presets: [
+        {
+          id: "desaccord",
+          label: "Désaccord tendu",
+          situation: "Un désaccord tendu avec un proche : j'hésite entre vouloir avoir raison à tout prix ou céder juste pour éviter le conflit.",
+          h: 60, p: 55, r: 75, e: 70, repair: false,
+          notes: {
+            h: "Vérifier ce que je n'ai peut-être pas encore compris de sa réalité.",
+            p: "Refuser la revanche verbale tout en nommant calmement ma limite.",
+            r: "Reconnaître honnêtement ce que j'apprécie chez cette personne.",
+            e: "Proposer un échange posé sans forcer un accord immédiat."
+          },
+          drifts: ["plaire", "accord"],
+          action: "Poser deux vraies questions d'écoute avant de défendre mon point de vue, et accepter de faire une pause si la tension monte."
+        },
+        {
+          id: "choix",
+          label: "Choix difficile au travail",
+          situation: "Je dois trancher entre une solution rapide qui rassure tout le monde et une option plus exigeante mais plus honnête.",
+          h: 80, p: 80, r: 70, e: 75, repair: false,
+          notes: {
+            h: "Tester mon hypothèse auprès d'une personne qui pense différemment.",
+            p: "Ne pas blâmer les erreurs passées de l'équipe ; chercher à réparer.",
+            r: "Souligner le travail solide déjà accompli.",
+            e: "Proposer une première étape mesurable et révisable."
+          },
+          drifts: ["accord"],
+          action: "Présenter clairement les faits, proposer un essai borné sur une semaine et définir comment on jugera les effets."
+        },
+        {
+          id: "fatigue",
+          label: "Fatigue / découragement",
+          situation: "Journée lourde : j'ai l'impression que rien n'avance et j'ai envie de tout fermer ou de réagir à chaud.",
+          h: 70, p: 65, r: 55, e: 50, repair: false,
+          notes: {
+            h: "Admettre que ma fatigue réduit ma lucidité ce soir.",
+            p: "Lâcher la culpabilité inutile de ne pas tout régler aujourd'hui.",
+            r: "Noter une chose réelle qui a bien tenu aujourd'hui.",
+            e: "Reporter les décisions importantes à demain matin."
+          },
+          drifts: ["repentance_mimee", "deni_faits"],
+          action: "Couper 30 minutes, noter une seule priorité concrète pour demain et ne rien décider d'irréversible ce soir."
+        }
+      ],
+      posturesTitle: "Les quatre repères d'alignement",
+      postures: {
+        h: { label: "1. Humilité (40 %)", q: "Qu'est-ce que je ne sais pas encore ? Où pourrais-je avoir tort sans me braquer ?", ph: "Ce qui reste à vérifier avant de conclure..." },
+        repair: "<strong>Erreur constatée → Acte de réparation :</strong> un vrai désalignement est établi et demande un changement concret (sans confondre avec s'excuser par automatisme).",
+        p: { label: "2. Pardon (30 %)", q: "Comment refuser la rancune ou l'écrasement tout en gardant la vérité, les limites et la responsabilité ?", ph: "Limite claire à tenir sans dureté..." },
+        r: { label: "3. Reconnaissance / Gratitude (15 %)", q: "Qu'est-ce qui est déjà vrai, bon ou reçu ici, sans en faire une dette d'obéissance ?", ph: "Ce qui tient déjà debout..." },
+        e: { label: "4. Espérance (15 %)", q: "Quel chemin concret reste ouvert sans nier les faits ni prendre une promesse pour une preuve ?", ph: "Porte ouverte vérifiable..." }
+      },
+      driftTitle: "Détecteur de faux équivalents",
+      driftSub: "Coche un piège s'il te semble présent dans la situation pour voir la contre-mesure :",
+      drifts: [
+        { id: "plaire", label: "Vouloir plaire plutôt qu'aimer vrai", fid: "amour" },
+        { id: "accord", label: "Confondre accord du groupe et vérité", fid: "verite" },
+        { id: "repentance_mimee", label: "S'écraser ou s'excuser par réflexe", fid: "humilite" },
+        { id: "impunite", label: "Confondre pardon et impunité", fid: "pardon" },
+        { id: "servitude", label: "Transformer un don en dette", fid: "reconnaissance" },
+        { id: "deni_faits", label: "Nier un fait par fausse espérance", fid: "esperance" }
+      ],
+      noDrift: "Aucun piège signalé pour le moment.",
+      counterLabel: "Contre-mesure :",
+      liveTitle: "Lecture en direct",
+      svg: { center: "Aimer", top: "Humilité", right: "Pardon", bottom: "Gratitude", left: "Esp." },
+      diagTension: (n, v) => `<strong class="text-[#F5B9A6]">Point d'attention :</strong> ${n} (${v} %). Prends un instant sur ce repère avant d'agir.`,
+      diagStable: (n, v) => `<strong class="text-[#9EE2D1]">Équilibre solide :</strong> les quatre repères dépassent 60 % (point le plus bas : ${n}, ${v} %).`,
+      diagRepair: `<strong class="text-[#F5B9A6]">Réparation activée :</strong> nomme clairement l'erreur reconnue et le geste concret de correction.`,
+      diagDrift: (c) => `<strong class="text-[#F5B9A6]">${c} piège${c > 1 ? "s" : ""} repéré${c > 1 ? "s" : ""}</strong> — consulte les contre-mesures à gauche.`,
+      actTitle: "Un pas concret et révisable",
+      actSub: "Une seule action simple, proportionnée et vérifiable à poser maintenant :",
+      actPh: "Ex. Poser une question honnête, nommer une limite calme, attendre demain matin...",
+      copyBtn: "Copier ma note de clarté",
+      chainHint: "direction simple → réel → contraires → action bornée → effets observés",
+      toastLoaded: "Exemple chargé — adapte-le à ta situation.",
+      toastReset: "Boussole réinitialisée.",
+      toastCopied: "Note copiée dans le presse-papiers.",
+      miroirTitle: "Miroir des 10 repères",
+      miroirSub: "Chaque belle valeur a son contraire destructeur et son faux équivalent piégeur.",
+      miroirPh: "Rechercher un mot (ex. impunité, plaire)...",
+      filters: [
+        { id: "all", label: "Tous (10)" },
+        { id: "coeur", label: "Cœur relationnel (6)" },
+        { id: "ancrage", label: "Ancrage & lucidité (4)" }
+      ],
+      zoneTags: { coeur: "Cœur relationnel", ancrage: "Ancrage & lucidité" },
+      detailLabels: {
+        contraire: "Contraire destructeur",
+        faux: "Faux équivalent à refuser",
+        mesure: "Garde-fou concret"
+      },
+      foundations: [
+        { id: "amour", name: "Amour choisi", zone: "coeur", contraire: "Domination, manipulation, écrasement, contrainte évitable.", faux: "Plaire à tout prix, fusionner, sacrifier l'ensemble pour un seul résultat.", mesure: "Regarder les effets réels sur la liberté, la dignité et le respect de chacun." },
+        { id: "verite", name: "Vérité & réalité", zone: "coeur", contraire: "Mensonge, déni des faits, réécriture de ce qui s'est passé.", faux: "Prendre l'accord du groupe ou la répétition d'un récit pour une preuve.", mesure: "Ne jamais sacrifier le vrai pour obtenir un accord, et réviser son avis devant une preuve contraire." },
+        { id: "humilite", name: "Humilité", zone: "coeur", contraire: "Dogmatisme, défense obstinée de son erreur, fausse certitude.", faux: "Auto-négation, indécision permanente, excuses automatiques à chaque critique.", mesure: "Garder un doute proportionné : écouter vraiment et corriger dès que l'erreur est établie." },
+        { id: "pardon", name: "Pardon", zone: "coeur", contraire: "Vengeance, rancune durable, désir d'abaisser ou de détruire l'autre.", faux: "Oubli forcé, impunité, effacement des responsabilités, réconciliation automatique.", mesure: "Garder la vérité, les limites et la protection ; laisser la confiance se rebâtir par des actes." },
+        { id: "reconnaissance", name: "Reconnaissance & gratitude", zone: "coeur", contraire: "Déni du bien reçu, indifférence, effacement de l'apport de l'autre.", faux: "Dette d'obéissance, validation aveugle de toute demande, possession du don.", mesure: "Honorer ce qui a été transmis librement sans jamais le transformer en servitude." },
+        { id: "esperance", name: "Espérance", zone: "coeur", contraire: "Désespoir, fatalisme, certitude que plus rien ne peut changer.", faux: "Nier des faits dangereux, traiter une promesse comme une preuve déjà acquise.", mesure: "Garder les bons chemins ouverts, avancer prudemment et vérifier les résultats dans le réel." },
+        { id: "responsabilite", name: "Responsabilité", zone: "ancrage", contraire: "Rejeter la faute sur autrui, surtout sur la personne blessée.", faux: "Honte stérile ou beaux aveux qui ne changent rien aux actes.", mesure: "Relier clairement l'acte, ses effets, la réparation possible et un changement durable." },
+        { id: "continuite", name: "Continuité & mémoire", zone: "ancrage", contraire: "Rupture, oubli arrangeant, réinvention du passé.", faux: "Identité figée qui refuse d'évoluer par fidélité à une ancienne version de soi.", mesure: "Conserver l'histoire réelle tout en laissant chaque étape évoluer honnêtement." },
+        { id: "alterite", name: "Altérité", zone: "ancrage", contraire: "Fusion, assimilation, effacement de la singularité de l'autre.", faux: "Distance froide et artificielle qui coupe tout lien réel.", mesure: "Reconnaître que l'autre n'est pas moi : on peut être en désaccord tout en respectant pleinement sa liberté." },
+        { id: "corrigibilite", name: "Corrigibilité", zone: "ancrage", contraire: "Protéger sa belle théorie contre ce que le réel montre.", faux: "Multiplier les arguments qui confirment toujours la même lecture.", mesure: "Accepter de revoir même ses repères les plus chers si l'expérience réelle prouve qu'ils blessent ou égarent." }
+      ],
+      guideKicker: "Pourquoi cet outil existe",
+      guideTitle: "Trois idées simples pour garder le cap quand la vie se complique",
+      guideIntro: "Quand une situation devient tendue ou confuse, les grands systèmes compliqués ne servent plus à rien. Cette boussole repose sur une conviction simple : ce qui nous oriente doit rester assez court pour tenir dans notre tête, tout en étant protégé contre nos propres angles morts.",
+      guideCards: [
+        { title: "1. Un centre court et mémorisable", body: "Une seule direction (aimer en vérité) et quatre postures qui s'enchaînent — Humilité, Pardon, Reconnaissance, Espérance. Quand on s'égare, la réparation naît de l'humilité, jamais de la honte." },
+        { title: "2. Des contraires pour rester honnête", body: "Les plus beaux mots peuvent se retourner contre eux-mêmes : aimer peut devenir plaire, pardonner peut devenir tolérer l'inacceptable. Nommer les faux équivalents empêche de se mentir." },
+        { title: "3. Des actes bornés, jamais des dogmes", body: "On ne cherche pas une perfection théorique. On pose un petit geste concret, on observe ses effets réels sur les personnes, et on ajuste librement." }
+      ],
+      guideChainLabel: "Le mouvement complet",
+      guideChainText: "direction simple → situation réelle → contrôle par les contraires → action bornée → effets observés → ajustement",
+      guideQuote: "« Exister nous donne la possibilité d'être. Aimer, c'est choisir de contribuer à ce que l'autre puisse être et devenir, sans lui retirer cette même possibilité. »",
+      guideQuoteSub: "Principe d'altérité et de non-domination au cœur de la boussole",
+      noteHeader: "# Note de clarté — La Boussole",
+      noteSit: "**Situation :** ",
+      noteAct: "**Prochain pas concret :** ",
+      noteNone: "(Non précisé)"
+    },
+    en: {
+      brandTitle: "The Compass",
+      brandSub: "Decide with clarity, truth, and care",
+      tabs: { boussole: "Live Compass", miroir: "Mirror of Contraries", guide: "2-Min Guide" },
+      dirKicker: "Simple direction",
+      dirTitle: "Choose to love at all times, anchored in truth and reality",
+      reset: "Reset",
+      sitLabel: "What real situation or decision do you want to bring into focus today?",
+      sitPh: "Describe in one or two sentences what feels tense, unclear, or calls for a decision...",
+      presetsLabel: "Try an example:",
+      presets: [
+        {
+          id: "desaccord",
+          label: "Tense disagreement",
+          situation: "A tense disagreement with someone I care about: I'm torn between needing to be right and giving in just to avoid conflict.",
+          h: 60, p: 55, r: 75, e: 70, repair: false,
+          notes: {
+            h: "Check what I may not have understood yet about their reality.",
+            p: "Refuse verbal payback while stating my boundary calmly.",
+            r: "Name honestly what I still value in this person.",
+            e: "Offer a calm conversation without forcing immediate agreement."
+          },
+          drifts: ["plaire", "accord"],
+          action: "Ask two genuine listening questions before defending my view, and take a pause if tension spikes."
+        },
+        {
+          id: "choix",
+          label: "Tough call at work",
+          situation: "Choosing between a quick fix that keeps everyone comfortable and a harder, more honest path.",
+          h: 80, p: 80, r: 70, e: 75, repair: false,
+          notes: {
+            h: "Pressure-test my view with someone who disagrees.",
+            p: "Drop blame for past mistakes and focus on repair.",
+            r: "Acknowledge the solid work already done.",
+            e: "Propose a small, measurable trial we can review."
+          },
+          drifts: ["accord"],
+          action: "Lay out the facts plainly, propose a one-week bounded test, and agree on how we will judge the outcome."
+        },
+        {
+          id: "fatigue",
+          label: "Fatigue / discouragement",
+          situation: "Heavy day: it feels like nothing is moving and I'm tempted to shut down or react impulsively.",
+          h: 70, p: 65, r: 55, e: 50, repair: false,
+          notes: {
+            h: "Admit that low energy is clouding my judgment tonight.",
+            p: "Let go of useless guilt for not finishing everything today.",
+            r: "Note one real thing that held up well today.",
+            e: "Move heavy decisions to tomorrow morning."
+          },
+          drifts: ["repentance_mimee", "deni_faits"],
+          action: "Step away for 30 minutes, write down one clear priority for tomorrow, and make no irreversible call tonight."
+        }
+      ],
+      posturesTitle: "The four alignment postures",
+      postures: {
+        h: { label: "1. Humility (40%)", q: "What don't I know yet? Where could I be wrong without getting defensive?", ph: "What still needs to be checked before concluding..." },
+        repair: "<strong>Mistake confirmed → Act of repair:</strong> a real misalignment is clear and calls for concrete change (not automatic people-pleasing apologies).",
+        p: { label: "2. Forgiveness (30%)", q: "How do I refuse resentment or retaliation while keeping truth, boundaries, and accountability intact?", ph: "Clear boundary to hold without harshness..." },
+        r: { label: "3. Gratitude (15%)", q: "What is already true, good, or received here—without turning a gift into a debt?", ph: "What is already standing strong..." },
+        e: { label: "4. Hope (15%)", q: "What real path stays open without denying facts or treating a promise as proof?", ph: "One verifiable open door..." }
+      },
+      driftTitle: "False-equivalent check",
+      driftSub: "Check any subtle trap that might be active here to see its safeguard:",
+      drifts: [
+        { id: "plaire", label: "People-pleasing instead of real care", fid: "amour" },
+        { id: "accord", label: "Confusing group agreement with truth", fid: "verite" },
+        { id: "repentance_mimee", label: "Self-erasure or reflex apologizing", fid: "humilite" },
+        { id: "impunite", label: "Confusing forgiveness with impunity", fid: "pardon" },
+        { id: "servitude", label: "Turning a gift into an obligation", fid: "reconnaissance" },
+        { id: "deni_faits", label: "Denying facts in the name of hope", fid: "esperance" }
+      ],
+      noDrift: "No false-equivalent traps flagged yet.",
+      counterLabel: "Safeguard:",
+      liveTitle: "Live reading",
+      svg: { center: "Love", top: "Humility", right: "Forgive", bottom: "Gratitude", left: "Hope" },
+      diagTension: (n, v) => `<strong class="text-[#F5B9A6]">Tension point:</strong> ${n} (${v}%). Pause briefly on this posture before acting.`,
+      diagStable: (n, v) => `<strong class="text-[#9EE2D1]">Steady balance:</strong> all four postures are above 60% (lowest: ${n}, ${v}%).`,
+      diagRepair: `<strong class="text-[#F5B9A6]">Repair active:</strong> state the recognized mistake and one concrete step to make it right.`,
+      diagDrift: (c) => `<strong class="text-[#F5B9A6]">${c} trap${c > 1 ? "s" : ""} flagged</strong> — review the safeguards on the left.`,
+      actTitle: "One bounded, revisable step",
+      actSub: "A single small, proportionate, verifiable action you can take now:",
+      actPh: "e.g., Ask one honest question, state a calm boundary, sleep on it until morning...",
+      copyBtn: "Copy my clarity note",
+      chainHint: "simple direction → reality → contraries → bounded step → observed effects",
+      toastLoaded: "Example loaded — adjust it to fit your real situation.",
+      toastReset: "Compass reset.",
+      toastCopied: "Clarity note copied to clipboard.",
+      miroirTitle: "Mirror of 10 foundations",
+      miroirSub: "Every healthy value has both a destructive opposite and a convincing counterfeit.",
+      miroirPh: "Search a word (e.g., impunity, pleasing)...",
+      filters: [
+        { id: "all", label: "All (10)" },
+        { id: "coeur", label: "Relational core (6)" },
+        { id: "ancrage", label: "Grounding & clarity (4)" }
+      ],
+      zoneTags: { coeur: "Relational core", ancrage: "Grounding & clarity" },
+      detailLabels: {
+        contraire: "Destructive opposite",
+        faux: "False equivalent to refuse",
+        mesure: "Practical safeguard"
+      },
+      foundations: [
+        { id: "amour", name: "Chosen love", zone: "coeur", contraire: "Domination, manipulation, coercion, avoidable harm.", faux: "People-pleasing, enmeshment, optimizing one narrow outcome at everyone's expense.", mesure: "Look at real effects on freedom, dignity, and least harm." },
+        { id: "verite", name: "Truth & reality", zone: "coeur", contraire: "Lying, denying facts, rewriting what happened.", faux: "Treating social agreement or repetition as proof.", mesure: "Never trade truth for comfort, and revise your view when real evidence contradicts it." },
+        { id: "humilite", name: "Humility", zone: "coeur", contraire: "Dogmatism, defending mistakes, artificial certainty.", faux: "Self-erasure, endless indecision, performative apologies on every critique.", mesure: "Hold proportionate uncertainty: listen openly and correct once an error is clear." },
+        { id: "pardon", name: "Forgiveness", zone: "coeur", contraire: "Vengeance, lasting bitterness, wanting to tear the other down.", faux: "Forced forgetting, impunity, erasing accountability, instant reconciliation.", mesure: "Keep truth, boundaries, and safety intact; let trust rebuild through verifiable actions." },
+        { id: "reconnaissance", name: "Gratitude", zone: "coeur", contraire: "Denying good received, indifference, erasing others' contribution.", faux: "Obedience debt, blind compliance, trying to possess a gift.", mesure: "Honor what was freely given without ever turning it into servitude." },
+        { id: "esperance", name: "Hope", zone: "coeur", contraire: "Despair, fatalism, believing no door can ever open.", faux: "Ignoring real danger, treating a promise as proof already delivered.", mesure: "Keep good paths open, move thoughtfully, and test results against reality." },
+        { id: "responsabilite", name: "Accountability", zone: "ancrage", contraire: "Shifting blame onto others—especially the person harmed.", faux: "Sterile shame or nice confessions with zero change in behavior.", mesure: "Connect action, impact, possible repair, and lasting change." },
+        { id: "continuite", name: "Continuity & memory", zone: "ancrage", contraire: "Rupture, convenient amnesia, rewriting the past.", faux: "Frozen identity that refuses growth out of loyalty to an older self.", mesure: "Keep an honest record of the past while allowing each chapter to evolve." },
+        { id: "alterite", name: "Otherness", zone: "ancrage", contraire: "Fusion, assimilation, erasing another person's distinctness.", faux: "Cold artificial distance that cuts off real human connection.", mesure: "Remember the other person is not you: disagreement and deep respect can coexist." },
+        { id: "corrigibilite", name: "Corrigibility", zone: "ancrage", contraire: "Shielding a favorite theory from reality.", faux: "Running checks that only confirm what you already believe.", mesure: "Stay willing to revise even your dearest principle if real-world outcomes prove it causes harm." }
+      ],
+      guideKicker: "Why this tool exists",
+      guideTitle: "Three simple ideas to stay grounded when life gets noisy",
+      guideIntro: "When a moment turns tense or complex, heavy rulebooks stop helping. This compass rests on a simple idea: what guides us should be short enough to carry in mind, yet protected against our own blind spots.",
+      guideCards: [
+        { title: "1. A center short enough to remember", body: "One direction (love anchored in truth) and four linked postures—Humility, Forgiveness, Gratitude, Hope. When we slip, repair grows out of humility, never shame." },
+        { title: "2. Contraries keep good words honest", body: "Good words are easy to counterfeit: love drifts into people-pleasing, forgiveness into impunity. Naming false equivalents stops us from fooling ourselves." },
+        { title: "3. Bounded steps, never dogma", body: "You don't need theoretical perfection. Take one small, proportionate step, watch its real effects on people, and adjust openly." }
+      ],
+      guideChainLabel: "The full rhythm",
+      guideChainText: "simple direction → real situation → check contraries → bounded step → observed effects → adjust",
+      guideQuote: "“To exist gives us the possibility to be. To love is to choose to help another person be and become—without taking that same possibility away from them.”",
+      guideQuoteSub: "Principle of otherness and non-domination at the heart of the compass",
+      noteHeader: "# Clarity Note — The Compass",
+      noteSit: "**Situation:** ",
+      noteAct: "**Next concrete step:** ",
+      noteNone: "(Not specified)"
+    }
+  };
+
+  let lang = "fr";
+  let activeTab = "boussole";
+  let selectedFid = "amour";
+  let miroirFilter = "all";
+  let miroirQuery = "";
+  const activeDrifts = new Set();
+
+  const $ = (id) => document.getElementById(id);
+
+  function showToast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.remove("opacity-0", "translate-y-2");
+    t.classList.add("opacity-100", "translate-y-0");
+    clearTimeout(showToast._timer);
+    showToast._timer = setTimeout(() => {
+      t.classList.add("opacity-0", "translate-y-2");
+      t.classList.remove("opacity-100", "translate-y-0");
+    }, 2400);
+  }
+
+  function copyText(text, successMsg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+    } else {
+      fallbackCopy(text, successMsg);
+    }
+  }
+
+  function fallbackCopy(text, successMsg) {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand("copy"); showToast(successMsg); }
+    catch (e) { showToast("Copy failed."); }
+    document.body.removeChild(ta);
+  }
+
+  function switchTab(tab) {
+    activeTab = tab;
+    ["boussole", "miroir", "guide"].forEach((t) => {
+      const btn = $("tab-btn-" + t);
+      const panel = $("panel-" + t);
+      if (t === tab) {
+        btn.className = "px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition bg-[#141D1A] text-white";
+        panel.classList.remove("hidden");
+      } else {
+        btn.className = "px-3 py-1.5 rounded-full text-xs sm:text-sm font-medium transition text-[#2B3531] hover:bg-[#EFF3F1]";
+        panel.classList.add("hidden");
+      }
+    });
+  }
+
+  function updateCompass() {
+    const T = I18N[lang];
+    const h = Number($("slider-h").value);
+    const p = Number($("slider-p").value);
+    const r = Number($("slider-r").value);
+    const e = Number($("slider-e").value);
+    const rep = $("check-repair").checked;
+
+    $("val-h").textContent = h + " %";
+    $("val-p").textContent = p + " %";
+    $("val-r").textContent = r + " %";
+    $("val-e").textContent = e + " %";
+
+    const weighted = Math.round(0.40 * h + 0.30 * p + 0.15 * r + 0.15 * e);
+    const badge = $("balance-badge");
+    badge.textContent = weighted + " %";
+    badge.style.backgroundColor = weighted >= 70 ? "#1F6E5C" : (weighted >= 50 ? "#9A6B2E" : "#9A4A2E");
+
+    const rad = (v) => 24 + (v / 100) * 76;
+    const hx = 140, hy = 140 - rad(h);
+    const px = 140 + rad(p), py = 140;
+    const rx = 140, ry = 140 + rad(r);
+    const ex = 140 - rad(e), ey = 140;
+
+    $("compass-poly").setAttribute("points", `${hx},${hy} ${px},${py} ${rx},${ry} ${ex},${ey}`);
+    $("dot-h").setAttribute("cx", hx); $("dot-h").setAttribute("cy", hy);
+    $("dot-p").setAttribute("cx", px); $("dot-p").setAttribute("cy", py);
+    $("dot-r").setAttribute("cx", rx); $("dot-r").setAttribute("cy", ry);
+    $("dot-e").setAttribute("cx", ex); $("dot-e").setAttribute("cy", ey);
+
+    const names = lang === "fr"
+      ? { h: "Humilité", p: "Pardon", r: "Reconnaissance", e: "Espérance" }
+      : { h: "Humility", p: "Forgiveness", r: "Gratitude", e: "Hope" };
+
+    const lowest = [
+      { name: names.h, val: h },
+      { name: names.p, val: p },
+      { name: names.r, val: r },
+      { name: names.e, val: e }
+    ].sort((a, b) => a.val - b.val)[0];
+
+    const lines = [
+      lowest.val < 60 ? `<p>${T.diagTension(lowest.name, lowest.val)}</p>` : `<p>${T.diagStable(lowest.name, lowest.val)}</p>`
+    ];
+    if (rep) lines.push(`<p>${T.diagRepair}</p>`);
+    if (activeDrifts.size > 0) lines.push(`<p>${T.diagDrift(activeDrifts.size)}</p>`);
+    $("live-diagnosis").innerHTML = lines.join("");
+  }
+
+  function renderDrifts() {
+    const T = I18N[lang];
+    const container = $("drift-checks");
+    container.innerHTML = T.drifts.map((d) => {
+      const checked = activeDrifts.has(d.id);
+      return `
+        <label class="flex items-center gap-2.5 rounded-xl border px-3 py-2 text-xs cursor-pointer transition ${
+          checked ? "border-[#9A4A2E] bg-[#FDF3EF] text-[#6B2D16] font-medium" : "border-[#DCE4E1] bg-[#F9FBFA] text-[#2B3531] hover:border-[#1F6E5C]"
+        }">
+          <input type="checkbox" data-drift="${d.id}" ${checked ? "checked" : ""} class="h-3.5 w-3.5 accent-[#9A4A2E]">
+          <span>${d.label}</span>
+        </label>
+      `;
+    }).join("");
+
+    container.querySelectorAll("input[data-drift]").forEach((cb) => {
+      cb.addEventListener("change", () => {
+        const id = cb.getAttribute("data-drift");
+        if (cb.checked) activeDrifts.add(id);
+        else activeDrifts.delete(id);
+        renderDrifts();
+        updateCompass();
+      });
+    });
+
+    const alertsEl = $("drift-alerts");
+    if (activeDrifts.size === 0) {
+      alertsEl.innerHTML = `<p class="text-xs text-[#5B6B65] italic">${T.noDrift}</p>`;
+    } else {
+      alertsEl.innerHTML = Array.from(activeDrifts).map((id) => {
+        const d = T.drifts.find((x) => x.id === id);
+        const f = T.foundations.find((x) => x.id === d.fid);
+        return `
+          <div class="rounded-xl border border-[#F0D4C8] bg-[#FDF3EF] p-3 text-xs text-[#5A2411]">
+            <div class="font-semibold mb-0.5">${f.name} — ${T.counterLabel}</div>
+            <div>${f.mesure}</div>
+          </div>
+        `;
+      }).join("");
+    }
+  }
+
+  function renderMiroir() {
+    const T = I18N[lang];
+    const q = miroirQuery.trim().toLowerCase();
+    const filtered = T.foundations.filter((f) => {
+      if (miroirFilter !== "all" && f.zone !== miroirFilter) return false;
+      if (!q) return true;
+      return (
+        f.name.toLowerCase().includes(q) ||
+        f.contraire.toLowerCase().includes(q) ||
+        f.faux.toLowerCase().includes(q) ||
+        f.mesure.toLowerCase().includes(q)
+      );
+    });
+
+    $("miroir-filters").innerHTML = T.filters.map((fl) => `
+      <button type="button" data-filter="${fl.id}" class="px-3 py-1 rounded-full text-xs font-medium transition ${
+        miroirFilter === fl.id ? "bg-[#141D1A] text-white" : "bg-[#EFF3F1] text-[#2B3531] hover:bg-[#DCE5E1]"
+      }">${fl.label}</button>
+    `).join("");
+
+    $("miroir-filters").querySelectorAll("button[data-filter]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        miroirFilter = btn.getAttribute("data-filter");
+        renderMiroir();
+      });
+    });
+
+    if (filtered.length > 0 && !filtered.some((f) => f.id === selectedFid)) {
+      selectedFid = filtered[0].id;
+    }
+
+    const listEl = $("miroir-list");
+    if (filtered.length === 0) {
+      listEl.innerHTML = `<p class="text-xs text-[#475550] p-3">—</p>`;
+      $("miroir-detail").innerHTML = `<p class="text-sm text-[#475550]">—</p>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map((f) => {
+      const sel = f.id === selectedFid;
+      return `
+        <button type="button" data-fid="${f.id}" class="w-full text-left rounded-xl border px-3.5 py-2.5 transition flex items-center justify-between ${
+          sel ? "bg-[#141D1A] text-white border-[#141D1A]" : "bg-white text-[#141A18] border-[#DCE4E1] hover:border-[#1F6E5C]"
+        }">
+          <span class="text-sm font-medium">${f.name}</span>
+          <span class="font-mono-code text-[11px] ${sel ? "text-[#9EE2D1]" : "text-[#5B6B65]"}">${T.zoneTags[f.zone]}</span>
+        </button>
+      `;
+    }).join("");
+
+    listEl.querySelectorAll("button[data-fid]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedFid = btn.getAttribute("data-fid");
+        renderMiroir();
+      });
+    });
+
+    const cur = T.foundations.find((f) => f.id === selectedFid) || filtered[0];
+    $("miroir-detail").innerHTML = `
+      <p class="font-mono-code text-xs text-[#124C3F] uppercase">${T.zoneTags[cur.zone]}</p>
+      <h3 class="font-serif-display text-2xl text-[#141A18] mt-1 mb-5">${cur.name}</h3>
+      <div class="space-y-4">
+        <div class="border-l-2 border-[#9A4A2E] pl-3.5">
+          <p class="text-xs font-semibold uppercase tracking-wide text-[#7A331A]">${T.detailLabels.contraire}</p>
+          <p class="text-sm text-[#2B3531] mt-1">${cur.contraire}</p>
+        </div>
+        <div class="border-l-2 border-[#B37A32] pl-3.5">
+          <p class="text-xs font-semibold uppercase tracking-wide text-[#7A4E16]">${T.detailLabels.faux}</p>
+          <p class="text-sm text-[#2B3531] mt-1">${cur.faux}</p>
+        </div>
+        <div class="border-l-2 border-[#1F6E5C] pl-3.5">
+          <p class="text-xs font-semibold uppercase tracking-wide text-[#124C3F]">${T.detailLabels.mesure}</p>
+          <p class="text-sm text-[#141A18] mt-1 font-medium">${cur.mesure}</p>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderAllText() {
+    const T = I18N[lang];
+    document.documentElement.lang = lang;
+    $("brand-title").textContent = T.brandTitle;
+    $("brand-sub").textContent = T.brandSub;
+    $("tab-btn-boussole").textContent = T.tabs.boussole;
+    $("tab-btn-miroir").textContent = T.tabs.miroir;
+    $("tab-btn-guide").textContent = T.tabs.guide;
+
+    $("lang-fr").className = lang === "fr"
+      ? "px-2.5 py-1 rounded-full text-xs font-semibold transition bg-[#1F6E5C] text-white"
+      : "px-2.5 py-1 rounded-full text-xs font-semibold transition text-[#475550] hover:text-[#141A18]";
+    $("lang-en").className = lang === "en"
+      ? "px-2.5 py-1 rounded-full text-xs font-semibold transition bg-[#1F6E5C] text-white"
+      : "px-2.5 py-1 rounded-full text-xs font-semibold transition text-[#475550] hover:text-[#141A18]";
+
+    $("dir-kicker").textContent = T.dirKicker;
+    $("dir-title").textContent = T.dirTitle;
+    $("btn-reset").textContent = T.reset;
+    $("sit-label").textContent = T.sitLabel;
+    $("situation-input").placeholder = T.sitPh;
+    $("presets-label").textContent = T.presetsLabel;
+
+    $("presets-container").innerHTML = T.presets.map((p) => `
+      <button type="button" data-preset="${p.id}" class="text-xs px-3 py-1 rounded-full border border-[#D5DFDB] bg-[#F4F7F6] text-[#2B3531] hover:border-[#1F6E5C] hover:text-[#124C3F] transition">${p.label}</button>
+    `).join("");
+
+    $("presets-container").querySelectorAll("button[data-preset]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const p = I18N[lang].presets.find((x) => x.id === btn.getAttribute("data-preset"));
+        if (!p) return;
+        $("situation-input").value = p.situation;
+        $("slider-h").value = p.h;
+        $("slider-p").value = p.p;
+        $("slider-r").value = p.r;
+        $("slider-e").value = p.e;
+        $("check-repair").checked = p.repair;
+        $("note-h").value = p.notes.h;
+        $("note-p").value = p.notes.p;
+        $("note-r").value = p.notes.r;
+        $("note-e").value = p.notes.e;
+        $("action-input").value = p.action;
+        activeDrifts.clear();
+        p.drifts.forEach((d) => activeDrifts.add(d));
+        renderDrifts();
+        updateCompass();
+        showToast(I18N[lang].toastLoaded);
+      });
+    });
+
+    $("postures-title").textContent = T.posturesTitle;
+    $("lbl-h").textContent = T.postures.h.label;
+    $("q-h").textContent = T.postures.h.q;
+    $("note-h").placeholder = T.postures.h.ph;
+    $("lbl-repair").innerHTML = T.postures.repair;
+    $("lbl-p").textContent = T.postures.p.label;
+    $("q-p").textContent = T.postures.p.q;
+    $("note-p").placeholder = T.postures.p.ph;
+    $("lbl-r").textContent = T.postures.r.label;
+    $("q-r").textContent = T.postures.r.q;
+    $("note-r").placeholder = T.postures.r.ph;
+    $("lbl-e").textContent = T.postures.e.label;
+    $("q-e").textContent = T.postures.e.q;
+    $("note-e").placeholder = T.postures.e.ph;
+
+    $("drift-title").textContent = T.driftTitle;
+    $("drift-sub").textContent = T.driftSub;
+    $("live-title").textContent = T.liveTitle;
+    $("svg-center").textContent = T.svg.center;
+    $("svg-top").textContent = T.svg.top;
+    $("svg-right").textContent = T.svg.right;
+    $("svg-bottom").textContent = T.svg.bottom;
+    $("svg-left").textContent = T.svg.left;
+
+    $("act-title").textContent = T.actTitle;
+    $("act-sub").textContent = T.actSub;
+    $("action-input").placeholder = T.actPh;
+    $("btn-copy").textContent = T.copyBtn;
+    $("chain-hint").textContent = T.chainHint;
+
+    $("miroir-title").textContent = T.miroirTitle;
+    $("miroir-sub").textContent = T.miroirSub;
+    $("miroir-search").placeholder = T.miroirPh;
+
+    $("guide-kicker").textContent = T.guideKicker;
+    $("guide-title").textContent = T.guideTitle;
+    $("guide-intro").textContent = T.guideIntro;
+    $("guide-cards").innerHTML = T.guideCards.map((c) => `
+      <div class="rounded-2xl border border-[#DCE4E1] bg-[#F8FAF9] p-4">
+        <h3 class="text-sm font-semibold text-[#141A18] mb-1.5">${c.title}</h3>
+        <p class="text-xs text-[#2B3531] leading-relaxed">${c.body}</p>
+      </div>
+    `).join("");
+    $("guide-chain-label").textContent = T.guideChainLabel;
+    $("guide-chain-text").textContent = T.guideChainText;
+    $("guide-quote").textContent = T.guideQuote;
+    $("guide-quote-sub").textContent = T.guideQuoteSub;
+
+    renderDrifts();
+    updateCompass();
+    renderMiroir();
+  }
+
+  // Events
+  $("tab-btn-boussole").addEventListener("click", () => switchTab("boussole"));
+  $("tab-btn-miroir").addEventListener("click", () => switchTab("miroir"));
+  $("tab-btn-guide").addEventListener("click", () => switchTab("guide"));
+
+  $("lang-fr").addEventListener("click", () => { lang = "fr"; renderAllText(); });
+  $("lang-en").addEventListener("click", () => { lang = "en"; renderAllText(); });
+
+  ["slider-h", "slider-p", "slider-r", "slider-e", "check-repair"].forEach((id) => {
+    $(id).addEventListener("input", updateCompass);
+    $(id).addEventListener("change", updateCompass);
+  });
+
+  $("btn-reset").addEventListener("click", () => {
+    $("situation-input").value = "";
+    $("slider-h").value = 75;
+    $("slider-p").value = 70;
+    $("slider-r").value = 80;
+    $("slider-e").value = 75;
+    $("check-repair").checked = false;
+    ["note-h", "note-p", "note-r", "note-e", "action-input"].forEach((id) => { $(id).value = ""; });
+    activeDrifts.clear();
+    renderDrifts();
+    updateCompass();
+    showToast(I18N[lang].toastReset);
+  });
+
+  $("btn-copy").addEventListener("click", () => {
+    const T = I18N[lang];
+    const sit = $("situation-input").value.trim() || T.noteNone;
+    const act = $("action-input").value.trim() || T.noteNone;
+    const driftLines = activeDrifts.size
+      ? Array.from(activeDrifts).map((id) => {
+          const d = T.drifts.find((x) => x.id === id);
+          const f = T.foundations.find((x) => x.id === d.fid);
+          return `- ${d.label} → ${f.mesure}`;
+        }).join("\n")
+      : "- " + T.noDrift;
+
+    const md = [
+      T.noteHeader,
+      "",
+      T.noteSit + sit,
+      "",
+      `- ${T.postures.h.label}: ${$("slider-h").value}% — ${$("note-h").value.trim() || "—"}`,
+      `- ${T.postures.p.label}: ${$("slider-p").value}% — ${$("note-p").value.trim() || "—"}`,
+      `- ${T.postures.r.label}: ${$("slider-r").value}% — ${$("note-r").value.trim() || "—"}`,
+      `- ${T.postures.e.label}: ${$("slider-e").value}% — ${$("note-e").value.trim() || "—"}`,
+      "",
+      driftLines,
+      "",
+      T.noteAct + act
+    ].join("\n");
+
+    copyText(md, T.toastCopied);
+  });
+
+  $("miroir-search").addEventListener("input", (e) => {
+    miroirQuery = e.target.value;
+    renderMiroir();
+  });
+
+  renderAllText();
+})();
+</script>
+</body>
+</html>
