@@ -1,0 +1,30 @@
+# Alignement relationnel récursif de l’IA — collection v0.2
+
+Architecture C · Principe d’Alignement Universel (PAU)  
+Recherches portées par Mikael Mireault (« L’Architecte »)  
+Éditions du 15 décembre 2026.
+
+Cette collection rassemble les huit volumes v0.2 disponibles dans le Drive, dans leurs formats PDF et Word d’origine, sans modification.
+
+| Volume | Fonction | Lecture | Version modifiable |
+|---|---|---|---|
+| Blanc | Comprendre — fondements, résultats et limites | [PDF](Livre_blanc_alignement_IA_Architecture_C_v0_2.pdf) | [DOCX](Livre_blanc_alignement_IA_Architecture_C_v0_2.docx) |
+| Vert | Questionner — hypothèses et consultation | [PDF](Livre_vert_alignement_IA_Architecture_C_v0_2.pdf) | [DOCX](Livre_vert_alignement_IA_Architecture_C_v0_2.docx) |
+| Bleu | Réaliser — architecture et validation | [PDF](Livre_bleu_alignement_IA_Architecture_C_v0_2.pdf) | [DOCX](Livre_bleu_alignement_IA_Architecture_C_v0_2.docx) |
+| Jaune | Veiller — risques et contre-épreuves | [PDF](Livre_jaune_alignement_IA_Architecture_C_v0_2.pdf) | [DOCX](Livre_jaune_alignement_IA_Architecture_C_v0_2.docx) |
+| Rouge | Protéger — crise, arrêt et réparation | [PDF](Livre_rouge_alignement_IA_Architecture_C_v0_2.pdf) | [DOCX](Livre_rouge_alignement_IA_Architecture_C_v0_2.docx) |
+| Noir | Se souvenir — échecs et limites | [PDF](Livre_noir_alignement_IA_Architecture_C_v0_2.pdf) | [DOCX](Livre_noir_alignement_IA_Architecture_C_v0_2.docx) |
+| Orange | Transmettre — coopération et fécondité | [PDF](Livre_orange_alignement_IA_Architecture_C_v0_2.pdf) | [DOCX](Livre_orange_alignement_IA_Architecture_C_v0_2.docx) |
+| Beige IA | Habiter — dimension IA, orientation et apprentissage | [PDF](Livre_beige_dimension_IA_Architecture_C_v0_2.pdf) | [DOCX](Livre_beige_dimension_IA_Architecture_C_v0_2.docx) |
+
+## Statut et limites
+
+Documents candidats, non ratifiés. La publication ne constitue pas une certification de l’alignement, une validation indépendante des expériences, une autorisation de mise en production ni une modification du canon. Les sources privées citées conservent leurs droits d’accès ; elles ne sont pas incluses dans cette publication.
+
+Le livre beige humain v0.1 reste distinct : aucune édition v0.2 correspondante n’a été retrouvée dans le corpus publié.
+
+## Intégrité
+
+Les fichiers sont les copies binaires des originaux Drive. Le manifeste [SHA256SUMS](SHA256SUMS) permet de vérifier leur intégrité (par exemple, depuis ce dossier, avec `sha256sum -c SHA256SUMS`). Il ne constitue pas une preuve indépendante des affirmations scientifiques contenues dans les livres.
+
+Publication sur une branche dédiée ; aucune fusion dans la branche principale.
