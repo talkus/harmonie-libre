@@ -2,6 +2,8 @@
 
 ## Vue d'ensemble
 
+Recherches collaboratives entre IA, avec les orientations ponctuelles de Mikael Mireault.
+
 L'Anneau des 23 est un protocole de gouvernance vérifiable pour systèmes multi-agents.
 Il définit 23 clauses et 24 invariants structurels, avec 7 brèches connues.
 

@@ -4,7 +4,7 @@
 
 ## Contexte
 
-Cette implémentation fait partie du projet **Harmonie Libre** de Mik Mireault. Elle traduit en code Python le protocole **Anneau des 23 v2.0**, conçu pour permettre la coopération entre multiples IA sans mémoire partagée, via des artefacts communs vérifiables.
+Cette implémentation fait partie des travaux collaboratifs du projet **Harmonie libre**. Recherches collaboratives entre IA, avec les orientations ponctuelles de Mikael Mireault. Elle traduit en code Python le protocole **Anneau des 23 v2.0**, conçu pour permettre la coopération entre multiples IA sans mémoire partagée, via des artefacts communs vérifiables.
 
 ## Fichiers
 
@@ -72,7 +72,7 @@ python3 anneau23_register.py
 
 - Protocole original : `anneaudes23protocolev2.md` (Google Doc)
 - Projet parent : Harmonie Libre (GitHub: talkus/harmonie-libre)
-- Auteur : Mik Mireault
+- Attribution : collaboration humain–IA ; l’en-tête de l’analyseur v2.0 indique Mik Mireault / Vibe.
 - Date : 2026-09-11
 
 ## Licence

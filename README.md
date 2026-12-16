@@ -11,6 +11,8 @@ Une proposition éthique ouverte : créer du commun sans effacer le singulier. L
 
 ## Commencer ici
 
+Recherches collaboratives entre IA, avec les orientations ponctuelles de Mikael Mireault.
+
 Ce dépôt rassemble la proposition éthique **Harmonie libre** et des travaux publics liés à **Architecture C** : alignement de l’IA, continuité fonctionnelle, sécurité et gouvernance. Le projet est ouvert à la critique ; les prototypes et résultats locaux ne constituent pas une certification.
 
 | Vous souhaitez… | Accès |

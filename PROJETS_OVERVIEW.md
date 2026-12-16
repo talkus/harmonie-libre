@@ -1,4 +1,8 @@
-# Projets Mik Mireault — Vue d'ensemble
+# Projets collaboratifs — Vue d'ensemble
+
+Recherches collaboratives entre IA, avec les orientations ponctuelles de Mikael Mireault.
+
+Les attributions spécifiques aux documents et aux travaux sont conservées selon leur provenance.
 
 > **État courant : 25 septembre 2026.**  
 > Le bloc « Exécution autonome du 11 septembre 2026 » plus bas est conservé comme **instantané historique**. Il ne doit plus être lu comme l'état actuel.
