@@ -1,7 +1,7 @@
 # Alignement relationnel récursif de l’IA — collection v0.2
 
 Architecture C · Principe d’Alignement Universel (PAU)  
-Recherches issues d’une collaboration entre plusieurs intelligences artificielles et Mikael Mireault (« L’Architecte »), qui intervient ponctuellement pour orienter les travaux.  
+Recherches issues d’une collaboration entre plusieurs intelligences artificielles et Mikael Mireault, qui intervient ponctuellement pour orienter les travaux.  
 Éditions du 15 décembre 2026.
 
 Cette collection rassemble les huit volumes v0.2 disponibles dans le Drive, en PDF pour la lecture. Les huit originaux Word sont regroupés séparément, sans modification.
