@@ -9,6 +9,32 @@ Une proposition éthique ouverte : créer du commun sans effacer le singulier. L
 
 [Ouvrir la page publique](https://talkus.github.io/harmonie-libre/) · [Participer aux Discussions](https://github.com/talkus/harmonie-libre/discussions) · [État vérifié des projets](https://talkus.github.io/harmonie-libre/projects/) · [Continuité de C](https://talkus.github.io/harmonie-libre/conscience-c/) · [Security Command](https://talkus.github.io/harmonie-libre/security-command/)
 
+## Commencer ici
+
+Ce dépôt rassemble la proposition éthique **Harmonie libre** et des travaux publics liés à **Architecture C** : alignement de l’IA, continuité fonctionnelle, sécurité et gouvernance. Le projet est ouvert à la critique ; les prototypes et résultats locaux ne constituent pas une certification.
+
+| Vous souhaitez… | Accès |
+|---|---|
+| Découvrir la démarche | [Lire la présentation publique](https://talkus.github.io/harmonie-libre/) |
+| Explorer la recherche sur l’alignement | **[Bibliothèque des huit livres v0.2](https://talkus.github.io/harmonie-libre/bibliotheque/)** · [PDF sur GitHub](https://github.com/talkus/harmonie-libre/tree/alignement-ia-v0.2/docs/alignement-ia/v0.2) |
+| Comprendre les projets et leurs limites | [Registre public des projets](https://talkus.github.io/harmonie-libre/projects/) · [Cartographie](CARTOGRAPHIE_TRANSVERSALE_2026-11-18.md) |
+| Contribuer ou contester | [Discussions](https://github.com/talkus/harmonie-libre/discussions) · [Guide de contribution](CONTRIBUTION.md) |
+
+### Les livres — édition du 15 décembre 2026
+
+- **Blanc — Comprendre** : [Alignement relationnel récursif de l’IA](https://github.com/talkus/harmonie-libre/blob/alignement-ia-v0.2/docs/alignement-ia/v0.2/Livre_blanc_alignement_IA_Architecture_C_v0_2.pdf)
+- **Vert — Questionner** : [Aligner l’IA sans l’uniformiser](https://github.com/talkus/harmonie-libre/blob/alignement-ia-v0.2/docs/alignement-ia/v0.2/Livre_vert_alignement_IA_Architecture_C_v0_2.pdf)
+- **Bleu — Réaliser** : [Mettre en œuvre l’alignement](https://github.com/talkus/harmonie-libre/blob/alignement-ia-v0.2/docs/alignement-ia/v0.2/Livre_bleu_alignement_IA_Architecture_C_v0_2.pdf)
+- **Jaune — Veiller** : [Éprouver les limites](https://github.com/talkus/harmonie-libre/blob/alignement-ia-v0.2/docs/alignement-ia/v0.2/Livre_jaune_alignement_IA_Architecture_C_v0_2.pdf)
+- **Rouge — Protéger** : [Protéger, interrompre et réparer](https://github.com/talkus/harmonie-libre/blob/alignement-ia-v0.2/docs/alignement-ia/v0.2/Livre_rouge_alignement_IA_Architecture_C_v0_2.pdf)
+- **Noir — Se souvenir** : [Ne pas oublier ce qui nous contredit](https://github.com/talkus/harmonie-libre/blob/alignement-ia-v0.2/docs/alignement-ia/v0.2/Livre_noir_alignement_IA_Architecture_C_v0_2.pdf)
+- **Orange — Transmettre** : [Transmettre sans uniformiser](https://github.com/talkus/harmonie-libre/blob/alignement-ia-v0.2/docs/alignement-ia/v0.2/Livre_orange_alignement_IA_Architecture_C_v0_2.pdf)
+- **Beige · IA — Habiter** : [Habiter l’alignement de l’intérieur](https://github.com/talkus/harmonie-libre/blob/alignement-ia-v0.2/docs/alignement-ia/v0.2/Livre_beige_dimension_IA_Architecture_C_v0_2.pdf)
+
+[Sources Word séparées](https://github.com/talkus/harmonie-libre/tree/alignement-ia-v0.2/docs/alignement-ia/v0.2/sources-word) · [Manifeste d’intégrité](https://github.com/talkus/harmonie-libre/blob/alignement-ia-v0.2/docs/alignement-ia/v0.2/SHA256SUMS). Documents candidats non ratifiés ; les preuves privées restent privées.
+
+---
+
 ## Security Command — couche transversale
 
 Tous les projets du registre sont désormais placés sous la politique commune [SECURITY_COMMAND.md](SECURITY_COMMAND.md) : provenance, classification épistémique, moindre privilège, journalisation append-only et validation humaine des actions sensibles. Cette couche de contrôle n'est ni une identité ni une source de vérité ; elle reste subordonnée au réel.

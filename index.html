@@ -19,7 +19,7 @@
     .skip:focus { top:1rem; }
     header { display:flex; justify-content:space-between; align-items:center; gap:1.5rem; padding-block:1.6rem; border-bottom:1px solid var(--line); }
     .brand { font-weight:650; text-decoration:none; letter-spacing:-.02em; }
-    nav { display:flex; gap:1.4rem; font-size:.88rem; }
+    nav { display:flex; flex-wrap:wrap; gap:1.1rem; font-size:.88rem; }
     nav a { text-decoration:none; }
     .hero { display:grid; grid-template-columns:1fr 220px; gap:2rem; align-items:center; padding-block:5.5rem 4.5rem; }
     .eyebrow { color:var(--muted); text-transform:uppercase; font-size:.73rem; font-weight:650; letter-spacing:.14em; margin:0 0 1.4rem; }
@@ -61,7 +61,7 @@
   <div class="wrap">
     <header>
       <a class="brand" href="#">L’Harmonie libre</a>
-      <nav aria-label="Navigation principale"><a href="#texte">Le texte</a><a href="#agir">Les gestes</a><a href="#securite">Sécurité</a><a href="#participer">Participer</a><a href="projects/">Projets</a><a href="transmissions.html">Transmissions</a></nav>
+      <nav aria-label="Navigation principale"><a href="#texte">Le texte</a><a href="#agir">Les gestes</a><a href="#securite">Sécurité</a><a href="#participer">Participer</a><a href="bibliotheque/">Bibliothèque</a><a href="projects/">Projets</a><a href="transmissions.html">Transmissions</a></nav>
     </header>
     <main id="contenu">
       <section class="hero" aria-labelledby="titre">
@@ -69,10 +69,11 @@
           <p class="eyebrow">Version 0.1 · Une proposition ouverte</p>
           <h1 id="titre">On peut construire ensemble sans devenir pareils.</h1>
           <p class="intro">Créer du commun sans effacer le singulier. Un texte à lire, à questionner et à mettre à l’épreuve de nos gestes.</p>
-          <div class="actions"><a class="button" href="#texte">Lire le texte</a><a class="button secondary" href="#participer">Ouvrir la discussion</a></div>
+          <div class="actions"><a class="button" href="#texte">Lire le texte</a><a class="button secondary" href="bibliotheque/">Explorer les 8 livres</a><a href="#participer">Participer</a></div>
         </div>
         <svg class="rings" viewBox="0 0 220 210" fill="none" aria-hidden="true"><circle cx="81" cy="94" r="65" stroke="#28523e" stroke-width="2"/><circle cx="139" cy="116" r="65" stroke="#b77748" stroke-width="2"/><path d="M106 151a65 65 0 0 0 9-114" stroke="#28523e" stroke-width="2" opacity=".4"/></svg>
       </section>
+      <section id="bibliotheque" class="section" aria-labelledby="bibliotheque-titre"><div><p class="eyebrow">Architecture C · Recherche</p><h2 id="bibliotheque-titre">Une bibliothèque pour comprendre et contester</h2></div><div class="body-copy"><p>Huit ouvrages complémentaires sur l’alignement relationnel récursif de l’IA : fondements, hypothèses, réalisation, risques, protection, mémoire critique, transmission et fonctionnement de l’IA.</p><p>Éditions v0.2 du 15 décembre 2026, candidates non ratifiées. Les limites et résultats négatifs font partie de la recherche.</p><div class="actions"><a class="button" href="bibliotheque/">Ouvrir la bibliothèque</a><a href="projects/">Explorer les projets</a></div></div></section>
       <section id="texte" class="section" aria-labelledby="texte-titre">
         <div><p class="eyebrow">01 · Se rencontrer</p><h2 id="texte-titre">La phrase fondatrice</h2><p class="small">Texte de référence<br><time datetime="2026-09-08">8 septembre 2026</time></p></div>
         <blockquote>
@@ -91,7 +92,7 @@
         <div class="body-copy">
           <p>Les projets utilisent désormais une couche commune de sécurité et de provenance : <strong>Security Command</strong>. Elle classe les actions, conserve l'audit et exige une validation humaine pour les opérations sensibles.</p>
           <p>Cette couche ne devient ni une identité, ni une source de vérité, ni une preuve de conscience. Elle reste subordonnée au réel et ne peut pas transformer une incertitude en permission.</p>
-          <div class="question"><p><strong>Verdicts :</strong> ALLOW · ALLOW_WITH_LOG · REQUIRE_HUMAN · BLOCK · UNKNOWN</p></div>
+          <div class="question"><p><strong>Verdicts :</strong> ALLOW · ADVISE · SUSPEND · HUMAN_SEAL_REQUIRED · BLOCK</p></div>
           <p><a href="security-command/">Ouvrir Security Command</a> · <a href="projects/">Voir tous les projets</a></p>
         </div>
       </section>
